@@ -28,6 +28,59 @@ a:active { color: #000; }
     color: #888;
 }
 
+/* Pro Badge Styles */
+.pro-badge {
+    background: linear-gradient(45deg, #ffd700, #ffed4e);
+    color: #333;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+    display: inline-block;
+    margin-left: 8px;
+}
+
+.upgrade-section {
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 6px;
+    padding: 12px;
+    margin: 8px 0;
+    text-align: center;
+}
+
+.upgrade-btn {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.upgrade-btn:hover {
+    background: #0056b3;
+}
+
+.premium-locked {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.mode-btn.active {
+    background: #007bff !important;
+    color: white !important;
+    border-color: #007bff !important;
+}
+
+.mode-btn:hover:not(.premium-locked) {
+    background: #e9ecef;
+}
+
 #wrap>div { display: none; }
 #wrap>#loading { display: block; }
 
@@ -65,6 +118,37 @@ p { word-wrap: break-word; }
   </head>
   <body>
       <div id="wrap">
+          <!-- Header with Pro Badge -->
+          <div id="header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+              <span style="font-weight: bold; color: #333;">SnapFull Pro</span>
+              <span id="pro-badge" class="pro-badge" style="display: none;">PRO</span>
+          </div>
+          
+          <!-- Mode Selection -->
+          <div id="mode-selection" style="display: flex; gap: 8px; margin-bottom: 12px;">
+              <button id="single-mode-btn" class="mode-btn active" style="flex: 1; padding: 12px; border: 1px solid #ddd; background: #f8f9fa; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: bold;">📸 Single Page</button>
+              <button id="batch-mode-btn" class="mode-btn premium-locked" style="flex: 1; padding: 12px; border: 1px solid #ddd; background: #f8f9fa; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: bold;">📦 Batch Capture 🔒</button>
+          </div>
+          
+          <!-- Batch Capture UI -->
+          <div id="batch-capture-ui" style="display: none;">
+              <div style="font-size: 11px; color: #666; margin-bottom: 8px;">Enter URLs (one per line):</div>
+              <textarea id="url-input" placeholder="https://example.com&#10;https://github.com&#10;https://google.com" style="width: 100%; height: 80px; border: 1px solid #ddd; border-radius: 4px; padding: 8px; font-size: 11px; resize: vertical; box-sizing: border-box;"></textarea>
+              <div style="display: flex; gap: 8px; margin-top: 8px;">
+                  <button id="start-batch-btn" class="upgrade-btn" style="flex: 1; padding: 8px; font-size: 11px;">Start Batch Capture</button>
+                  <button id="clear-urls-btn" style="padding: 8px; border: 1px solid #ddd; background: #f8f9fa; border-radius: 4px; cursor: pointer; font-size: 11px;">Clear</button>
+              </div>
+              <div id="batch-progress" style="display: none; margin-top: 8px; font-size: 11px; color: #666;">
+                  <div>Processing: <span id="current-url">-</span></div>
+                  <div>Progress: <span id="batch-progress-text">0/0</span></div>
+              </div>
+          </div>
+          
+          <!-- Instructions -->
+          <div id="instructions" style="text-align: center; margin: 20px 0; font-size: 12px; color: #666;">
+              Choose your capture mode below or press Alt+Shift+P
+          </div>
+          
           <div id="loading">
               <div class="loader"><div class="bar" id="bar"></div></div>
               <div class="clr">
@@ -96,10 +180,28 @@ p { word-wrap: break-word; }
               Please include the URL you tried it on and the
               version of Chrome.
           </div>
+          <div id="success" style="display: none; color: #4CAF50; font-weight: bold; margin-top: 1em;">
+              ✅ Screenshot captured successfully! Check your downloads folder.
+          </div>
+          
+          <!-- Upgrade Section -->
+          <div id="upgrade-section" class="upgrade-section" style="display: none;">
+              <div style="font-weight: bold; color: #333; margin-bottom: 4px;">Unlock Premium Features</div>
+              <div style="font-size: 11px; color: #666; margin-bottom: 8px;">
+                  • Annotations & Drawing Tools<br>
+                  • Cloud Storage & Gallery<br>
+                  • Batch Capture Multiple URLs
+              </div>
+              <button id="upgrade-btn" class="upgrade-btn">Upgrade to Pro - $1/month</button>
+          </div>
       </div>
 
       <!-- JavaScript and HTML must be in separate files for security. -->
+      <script src="extensionpay.js"></script>
+      <script src="jszip.min.js"></script>
+      <script src="payment.js"></script>
       <script src="api.js"></script>
+      <script src="batch-capture.js"></script>
       <script src="popup.js"></script>
   </body>
 </html>
